@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kem Dưỡng Da Giá Rẻ - MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* Style bổ sung cho bố cục trang chi tiết */
+      .product-detail-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 30px;
+      }
+      .product-images img {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+      }
+      .product-info h1 {
+        color: var(--primary);
+        margin-top: 0;
+      }
+      .price-large {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--primary);
+        margin: 20px 0;
+      }
+      .badge-sale {
+        background: #ff5252;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        margin-bottom: 10px;
+        display: inline-block;
+      }
+      .tabs {
+        margin-top: 40px;
+        border-bottom: 1px solid var(--border-soft);
+        display: flex;
+        gap: 20px;
+      }
+      .tab-btn {
+        padding: 10px 20px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .tab-btn.active {
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+      }
+      .tab-content {
+        display: none;
+        padding: 20px 0;
+        line-height: 1.8;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      @media (max-width: 768px) {
+        .product-detail-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart-auth-group">
+          <div id="auth-link"></div>
+          <div class="cart">
+            <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav style="margin: 20px 0; font-size: 14px; color: var(--text-muted)">
+        <a
+          href="index.html"
+          style="color: var(--primary); text-decoration: none"
+          >Trang Chủ</a
+        >
+        >
+        <a href="#" style="color: var(--primary); text-decoration: none"
+          >Kem Dưỡng</a
+        >
+        > Kem Dưỡng Da Giá Rẻ
+      </nav>
+
+      <div class="product-detail-layout">
+        <div class="product-images">
+          <img
+            id="main-image"
+            src="img/kem-duong-giare.jpg"
+            alt="Kem Dưỡng Da Giá Rẻ"
+          />
+        </div>
+
+        <div class="product-info">
+          <span class="badge-sale">Tiết kiệm 20%</span>
+          <h1>Kem Dưỡng Da Bình Dân</h1>
+          <p style="color: var(--text-muted)">
+            Thương hiệu: Skincare+ | Mã SP: KDGR01
+          </p>
+          <div class="price-large">
+            150.000 VND
+            <span
+              style="
+                text-decoration: line-through;
+                color: gray;
+                font-size: 18px;
+                font-weight: normal;
+              "
+              >190.000 VND</span
+            >
+          </div>
+
+          <p>
+            Giải pháp tối ưu cho học sinh, sinh viên. Kem dưỡng ẩm giúp da mềm
+            mịn suốt 24h mà không gây bết rít.
+          </p>
+
+          <div style="margin: 30px 0">
+            <button
+              class="add-to-cart-btn"
+              data-id="sp002"
+              data-name="Kem Dưỡng Da Giá Rẻ"
+              data-price="150000"
+              data-image="img/kem-duong-giare.jpg"
+              style="
+                padding: 15px 40px;
+                background: var(--primary);
+                color: white;
+                border: none;
+                border-radius: var(--radius-md);
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+              "
+            >
+              THÊM VÀO GIỎ HÀNG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(0)">Thành phần</button>
+        <button class="tab-btn" onclick="showTab(1)">Đánh giá (12)</button>
+      </div>
+      <div id="tab0" class="tab-content active">
+        Chứa Vitamin E, Nha đam và các thành phần tự nhiên an toàn cho mọi loại
+        da.
+      </div>
+      <div id="tab1" class="tab-content">
+        Khách hàng nhận xét: "Sản phẩm tốt so với tầm giá, thấm nhanh!" -
+        ⭐⭐⭐⭐⭐
+      </div>
+    </main>
+
+    <footer
+      style="
+        margin-top: 80px;
+        padding: 40px 0;
+        background: var(--border-soft);
+        text-align: center;
+      "
+    >
+      <div class="container">
+        <p>&copy; 2026 MyPhamDep - Vẻ đẹp của bạn, niềm vui của chúng tôi.</p>
+      </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script type="module">
+      import { getCurrentUser, logout } from "./auth.js";
+
+      // Hiển thị User Profile
+      const authLinkContainer = document.getElementById("auth-link");
+      const currentUser = getCurrentUser();
+      if (currentUser) {
+        authLinkContainer.innerHTML = `
+          <span style="margin-right: 15px; font-weight: 600;">👋 ${currentUser.username}</span>
+          <button id="logout-btn" style="padding: 5px 10px; cursor: pointer; border: none; border-radius: 4px;">Thoát</button>
+        `;
+        document.getElementById("logout-btn").addEventListener("click", logout);
+      }
+    </script>
+
+    <script>
+      function showTab(index) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("tab" + index).classList.add("active");
+        event.currentTarget.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

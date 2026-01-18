@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sản Phẩm | MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html" class="active">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+
+        <div class="cart-auth-group">
+          <div id="auth-link"></div>
+          <div class="cart">
+            <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="container">
+      <div class="main-content">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <h3>🔎 Lọc sản phẩm</h3>
+          <form id="filter-form">
+            <label>Danh mục</label>
+            <select id="category">
+              <option value="all">Tất cả</option>
+              <option value="son-moi">Son môi</option>
+              <option value="kem-duong">Kem dưỡng</option>
+              <option value="nuoc-hoa">Nước hoa</option>
+            </select>
+
+            <label>Khoảng giá</label>
+            <select id="price-range">
+              <option value="all">Tất cả</option>
+              <option value="0-200000">0 – 200.000</option>
+              <option value="200000-400000">200.000 – 400.000</option>
+              <option value="400000-600000">400.000 – 600.000</option>
+            </select>
+
+            <button type="submit" class="btn-primary">Áp dụng</button>
+          </form>
+        </aside>
+
+        <!-- PRODUCTS -->
+        <section class="products">
+          <h2 class="section-title">🛍️ TẤT CẢ SẢN PHẨM</h2>
+          <p
+            id="no-result"
+            style="display: none; color: #e91e63; font-weight: 600"
+          >
+            Không có sản phẩm phù hợp
+          </p>
+
+          <div class="product-grid">
+            <!-- SP 1 -->
+            <div class="product" data-category="son-moi" data-price="200000">
+              <img src="img/84681650507330-001eca499.jpg" />
+              <h3>Son Môi Dưỡng Ẩm</h3>
+              <p>Son dưỡng ẩm sâu, màu bền lâu.</p>
+              <p class="price">200.000 VND</p>
+              <button
+                class="add-to-cart-btn"
+                data-id="101"
+                data-name="Son Môi Dưỡng Ẩm"
+                data-price="200000"
+                data-img="img/84681650507330-001eca499.jpg"
+              >
+                Thêm vào giỏ
+              </button>
+            </div>
+
+            <!-- SP 2 -->
+            <div class="product" data-category="kem-duong" data-price="300000">
+              <img
+                src="img/google-shopping-kem-duong-sang-toi-uu-hada-labo-50g-1752819449_img_450x450_31d6f9_fit_center.jpg"
+              />
+              <h3>Kem Dưỡng Da Chuyên Sâu</h3>
+              <p>Dưỡng ẩm, phục hồi và chống lão hóa.</p>
+              <p class="price">300.000 VND</p>
+              <button
+                class="add-to-cart-btn"
+                data-id="102"
+                data-name="Kem Dưỡng Da Chuyên Sâu"
+                data-price="300000"
+                data-img="img/google-shopping-kem-duong-sang-toi-uu-hada-labo-50g-1752819449_img_450x450_31d6f9_fit_center.jpg"
+              >
+                Thêm vào giỏ
+              </button>
+            </div>
+
+            <!-- SP 3 -->
+            <div class="product" data-category="nuoc-hoa" data-price="400000">
+              <img src="img/images.jpg" />
+              <h3>Nước Hoa Tươi Mát</h3>
+              <p>Hương thơm nhẹ nhàng, lưu hương lâu.</p>
+              <p class="price">400.000 VND</p>
+              <button
+                class="add-to-cart-btn"
+                data-id="103"
+                data-name="Nước Hoa Tươi Mát"
+                data-price="400000"
+                data-img="img/images.jpg"
+              >
+                Thêm vào giỏ
+              </button>
+            </div>
+
+            <!-- SP 4 -->
+            <div class="product" data-category="kem-duong" data-price="150000">
+              <img
+                src="img/Kem-duong-am-cho-da-dau-mun-gia-hoc-sinh-Naturie-Skin-Conditioning-Gel.jpg"
+              />
+              <h3>Kem Dưỡng Giá Rẻ</h3>
+              <p>Dưỡng da hằng ngày, phù hợp học sinh.</p>
+              <p class="price">150.000 VND</p>
+              <button
+                class="add-to-cart-btn"
+                data-id="104"
+                data-name="Kem Dưỡng Giá Rẻ"
+                data-price="150000"
+                data-img="img/Kem-duong-am-cho-da-dau-mun-gia-hoc-sinh-Naturie-Skin-Conditioning-Gel.jpg"
+              >
+                Thêm vào giỏ
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>© 2023 MyPhamDep. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- FILTER JS -->
+    <script>
+      const form = document.getElementById("filter-form");
+      const products = document.querySelectorAll(".product");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("category").value;
+        const priceRange = document.getElementById("price-range").value;
+        let count = 0;
+
+        products.forEach((p) => {
+          const c = p.dataset.category;
+          const price = Number(p.dataset.price);
+
+          let okCategory = category === "all" || c === category;
+          let okPrice = true;
+
+          if (priceRange !== "all") {
+            const [min, max] = priceRange.split("-").map(Number);
+            okPrice = price >= min && price <= max;
+          }
+
+          if (okCategory && okPrice) {
+            p.style.display = "block";
+            count++;
+          } else {
+            p.style.display = "none";
+          }
+        });
+
+        document.getElementById("no-result").style.display =
+          count === 0 ? "block" : "none";
+      });
+    </script>
+
+    <!-- CART + AUTH -->
+    <script src="cart.js"></script>
+    <scriptsrc= type="module">
+      import { getCurrentUser, logout } from "./auth.js";
+      const auth = document.getElementById("auth-link");
+      const user = getCurrentUser();
+
+      if (user) {
+        auth.innerHTML = `
+          <span style="font-weight:600;">👋 ${user.username}</span>
+          <button id="logout-btn">Đăng xuất</button>
+        `;
+        document.getElementById("logout-btn").onclick = logout;
+      } else {
+        auth.innerHTML = `
+          <a href="dangnhap.html">Đăng nhập</a> |
+          <a href="dangky.html">Đăng ký</a>
+        `;
+      }
+   <script/>
+  </body>
+</html>

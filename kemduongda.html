@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nước Hoa Chanel No.5 - MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* Style bổ sung riêng cho trang chi tiết sản phẩm */
+      .product-detail-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-top: 30px;
+      }
+      .product-images img {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+      }
+      .thumbnails {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .thumbnail {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+      .thumbnail.active {
+        border-color: var(--primary);
+      }
+      .product-info h1 {
+        color: var(--primary);
+        margin-top: 0;
+      }
+      .price-large {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--primary);
+        margin: 20px 0;
+      }
+      .tabs {
+        margin-top: 40px;
+        border-bottom: 1px solid var(--border-soft);
+        display: flex;
+        gap: 20px;
+      }
+      .tab-btn {
+        padding: 10px 20px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .tab-btn.active {
+        color: var(--primary);
+        border-bottom: 3px solid var(--primary);
+      }
+      .tab-content {
+        display: none;
+        padding: 20px 0;
+        line-height: 1.8;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      @media (max-width: 768px) {
+        .product-detail-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart-auth-group">
+          <div id="auth-link"></div>
+          <div class="cart">
+            <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav style="margin: 20px 0; font-size: 14px; color: var(--text-muted)">
+        <a
+          href="index.html"
+          style="color: var(--primary); text-decoration: none"
+          >Trang Chủ</a
+        >
+        >
+        <a href="#" style="color: var(--primary); text-decoration: none"
+          >Nước Hoa</a
+        >
+        > Chanel No.5
+      </nav>
+
+      <div class="product-detail-layout">
+        <div class="product-images">
+          <img id="main-image" src="img/chanel.jpg" alt="Chanel No.5" />
+          <div class="thumbnails">
+            <img
+              src="img/chanel.jpg"
+              class="thumbnail active"
+              onclick="changeImage(this)"
+            />
+            <img
+              src="img/chanel-2.jpg"
+              class="thumbnail"
+              onclick="changeImage(this)"
+            />
+            <img
+              src="img/chanel-3.jpg"
+              class="thumbnail"
+              onclick="changeImage(this)"
+            />
+          </div>
+        </div>
+
+        <div class="product-info">
+          <h1>Nước Hoa Chanel No.5 Limited</h1>
+          <p style="color: var(--text-muted)">
+            Thương hiệu: Chanel | Mã SP: CN05
+          </p>
+          <div class="price-large">3.500.000 VND</div>
+
+          <p>
+            Dòng nước hoa huyền thoại mang tính biểu tượng của sự sang trọng và
+            quyến rũ vượt thời gian.
+          </p>
+
+          <div style="margin: 30px 0">
+            <button
+              class="add-to-cart-btn"
+              data-id="sp001"
+              data-name="Nước Hoa Chanel No.5"
+              data-price="3500000"
+              data-image="img/chanel.jpg"
+              style="
+                padding: 15px 40px;
+                background: var(--primary);
+                color: white;
+                border: none;
+                border-radius: var(--radius-md);
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+              "
+            >
+              THÊM VÀO GIỎ HÀNG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(0)">
+          Mô tả sản phẩm
+        </button>
+        <button class="tab-btn" onclick="showTab(1)">Hướng dẫn sử dụng</button>
+        <button class="tab-btn" onclick="showTab(2)">Đánh giá</button>
+      </div>
+      <div id="tab0" class="tab-content active">
+        Nước hoa Chanel No.5 là biểu tượng của sự nữ tính, với hương thơm nồng
+        nàn từ hoa hồng và nhài...
+      </div>
+      <div id="tab1" class="tab-content">
+        Xịt lên các vùng mạch đập như cổ tay, sau tai để giữ hương thơm lâu hơn.
+      </div>
+      <div id="tab2" class="tab-content">
+        Chưa có đánh giá nào cho sản phẩm này.
+      </div>
+    </main>
+
+    <footer
+      style="
+        margin-top: 80px;
+        padding: 40px 0;
+        background: var(--border-soft);
+        text-align: center;
+      "
+    >
+      <div class="container">
+        <p>&copy; 2026 Cửa Hàng Mỹ Phẩm MyPhamDep.</p>
+      </div>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script type="module">
+      import { getCurrentUser, logout } from "./auth.js";
+
+      // Xử lý hiển thị User trên Header
+      const authLinkContainer = document.getElementById("auth-link");
+      const currentUser = getCurrentUser();
+      if (currentUser) {
+        authLinkContainer.innerHTML = `
+          <span style="margin-right: 15px; font-weight: 600;">👋 ${currentUser.username}</span>
+          <button id="logout-btn" style="padding: 5px 10px; cursor: pointer;">Đăng Xuất</button>
+        `;
+        document.getElementById("logout-btn").addEventListener("click", logout);
+      }
+    </script>
+
+    <script>
+      // Các hàm bổ trợ giao diện
+      function showTab(index) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("tab" + index).classList.add("active");
+        event.currentTarget.classList.add("active");
+      }
+
+      function changeImage(img) {
+        document.getElementById("main-image").src = img.src;
+        document
+          .querySelectorAll(".thumbnail")
+          .forEach((t) => t.classList.remove("active"));
+        img.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

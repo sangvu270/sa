@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập Tài Khoản - MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* Thêm style cơ bản cho form đăng ký/đăng nhập (Style giống dangky.html) */
+      .auth-container {
+        max-width: 400px;
+        margin: 80px auto;
+        padding: 30px;
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        text-align: center;
+      }
+      .auth-container h1 {
+        color: var(--primary);
+        margin-bottom: 25px;
+      }
+      .auth-container label {
+        display: block;
+        text-align: left;
+        margin-bottom: 5px;
+        font-weight: 600;
+      }
+      .auth-container input[type="text"],
+      .auth-container input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        box-sizing: border-box;
+      }
+      .auth-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color var(--transition-fast);
+      }
+      .auth-container button:hover {
+        background-color: var(--primary-dark);
+      }
+      .auth-container p {
+        margin-top: 15px;
+      }
+      .auth-container a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart">
+          <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="auth-container">
+      <h1>Đăng Nhập</h1>
+      <form id="login-form">
+        <div>
+          <label for="login-username">Tên đăng nhập:</label>
+          <input type="text" id="login-username" required />
+        </div>
+        <div>
+          <label for="login-password">Mật khẩu:</label>
+          <input type="password" id="login-password" required />
+        </div>
+        <button type="submit">ĐĂNG NHẬP</button>
+      </form>
+      <p id="login-message"></p>
+      <p>Bạn chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a></p>
+    </div>
+
+    <footer></footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

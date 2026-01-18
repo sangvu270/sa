@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ Hàng | MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+
+        <div class="cart">
+          <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container cart-page-content">
+      <h1 class="page-title">🛒 Giỏ Hàng Của Bạn</h1>
+      <p style="color: #666; margin-bottom: 30px">
+        Kiểm tra lại sản phẩm trước khi tiến hành thanh toán
+      </p>
+
+      <div class="cart-layout">
+        <!-- DANH SÁCH SẢN PHẨM -->
+        <div class="cart-items" id="cart-items-container">
+          <!-- cart.js render tại đây -->
+        </div>
+
+        <!-- TÓM TẮT ĐƠN HÀNG -->
+        <div class="cart-summary">
+          <h2>📦 Tóm Tắt Đơn Hàng</h2>
+
+          <div class="summary-line">
+            <span class="count-summary">Tổng tiền hàng (0 sản phẩm):</span>
+            <span class="summary-value subtotal-summary">0 VND</span>
+          </div>
+
+          <div class="summary-line shipping-line" style="display: none">
+            <span>Phí vận chuyển:</span>
+            <span class="summary-value shipping-fee">30.000 VND</span>
+          </div>
+
+          <div class="summary-line total-line">
+            <span>Tổng cộng:</span>
+            <span class="summary-value total-amount">0 VND</span>
+          </div>
+
+          <a class="btn-checkout" href="thanhtoan.html" style="display:block; text-align:center;">TIẾN HÀNH THANH TOÁN</a>
+
+          <p style="font-size: 0.85em; color: #777; margin-top: 15px">
+            * Phí vận chuyển cố định 30.000 VND cho mọi đơn hàng
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>
+          &copy; 2023 Cửa Hàng Mỹ Phẩm MyPhamDep. Tất cả quyền được bảo lưu.
+        </p>
+        <p>Liên hệ: info@myphamdep.com | Hotline: 0123-456-789</p>
+        <div class="social-links">
+          <a href="#">Facebook</a> | <a href="#">Instagram</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CART SCRIPT -->
+    <script src="cart.js"></script>
+  </body>
+</html>

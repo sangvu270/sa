@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Ký Tài Khoản - MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart">
+          <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="auth-container">
+      <h1>Đăng Ký Tài Khoản</h1>
+      <form id="register-form">
+        <div>
+          <label for="register-username">Tên người dùng:</label>
+          <input type="text" id="register-username" required />
+        </div>
+
+        <div>
+          <label for="register-email">Địa chỉ Email:</label>
+          <input type="email" id="register-email" required />
+        </div>
+
+        <div>
+          <label for="register-password">Mật khẩu:</label>
+          <input type="password" id="register-password" required />
+        </div>
+
+        <div>
+          <label for="register-confirm-password">Xác nhận mật khẩu:</label>
+          <input type="password" id="register-confirm-password" required />
+        </div>
+
+        <button type="submit">ĐĂNG KÝ</button>
+      </form>
+      <p id="register-message"></p>
+      <p>Bạn đã có tài khoản? <a href="dangnhap.html">Đăng nhập ngay</a></p>
+    </div>
+
+    <footer></footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

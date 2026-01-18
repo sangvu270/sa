@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh Toán | MyPhamDep</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      .checkout-page {
+        margin-top: 50px;
+        margin-bottom: 50px;
+      }
+      .checkout-layout {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .checkout-left {
+        flex: 3;
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 25px;
+      }
+      .checkout-right {
+        flex: 1;
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 25px;
+        height: fit-content;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .field {
+        margin-bottom: 15px;
+      }
+      .field label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        box-sizing: border-box;
+        outline: none;
+      }
+      .field textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      .order-items {
+        margin-top: 15px;
+        border-top: 2px solid var(--border-soft);
+        padding-top: 15px;
+      }
+      .order-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .order-item:last-child {
+        border-bottom: none;
+      }
+      .order-item img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .order-item .name {
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin: 0;
+      }
+      .order-item .meta {
+        color: var(--text-muted);
+        font-size: 0.95em;
+        margin: 2px 0 0;
+      }
+      .order-item .right {
+        margin-left: auto;
+        text-align: right;
+        min-width: 120px;
+        font-weight: 700;
+      }
+      .empty-cart {
+        text-align: center;
+        padding: 40px 10px;
+        color: var(--text-muted);
+      }
+      .btn-pay {
+        width: 100%;
+        padding: 15px;
+        background-color: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        font-weight: 800;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: background-color var(--transition-fast);
+      }
+      .btn-pay:hover {
+        background-color: var(--primary-dark);
+      }
+      .note {
+        font-size: 0.9em;
+        color: var(--text-muted);
+        margin-top: 10px;
+      }
+      .success {
+        background: #e8fff0;
+        border: 1px solid #b8f0cc;
+        color: #0f6b2f;
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-top: 15px;
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .checkout-layout {
+          flex-direction: column;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart">
+          <a href="giohang.html" class="cart-icon-link">🛒 Giỏ Hàng (0)</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container checkout-page">
+      <h1 class="page-title">✅ Thanh Toán</h1>
+      <p style="color: #666; margin-bottom: 10px">Điền thông tin nhận hàng và xác nhận đơn.</p>
+
+      <div class="checkout-layout">
+        <!-- LEFT: CUSTOMER INFO -->
+        <div class="checkout-left">
+          <h2 style="margin-top: 0; color: var(--primary-dark)">📮 Thông Tin Giao Hàng</h2>
+          <form id="checkout-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" name="fullName" type="text" placeholder="VD: Nguyễn Văn A" required />
+              </div>
+              <div class="field">
+                <label for="phone">Số điện thoại</label>
+                <input id="phone" name="phone" type="tel" placeholder="VD: 09xxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="email">Email (tuỳ chọn)</label>
+                <input id="email" name="email" type="email" placeholder="VD: ten@email.com" />
+              </div>
+              <div class="field">
+                <label for="city">Tỉnh/Thành</label>
+                <input id="city" name="city" type="text" placeholder="VD: Hà Nội" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Địa chỉ cụ thể</label>
+              <input id="address" name="address" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện" required />
+            </div>
+
+            <div class="field">
+              <label for="paymentMethod">Phương thức thanh toán</label>
+              <select id="paymentMethod" name="paymentMethod" required>
+                <option value="COD" selected>Thanh toán khi nhận hàng (COD)</option>
+                <option value="BANK">Chuyển khoản ngân hàng</option>
+                <option value="MOMO">Ví MoMo</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="note">Ghi chú (tuỳ chọn)</label>
+              <textarea id="note" name="note" placeholder="VD: Giao giờ hành chính, gọi trước khi giao..."></textarea>
+            </div>
+
+            <div class="success" id="successBox">
+              🎉 Đặt hàng thành công! Giỏ hàng đã được làm trống.
+              <div style="margin-top:8px;"><a href="index.html" style="color: inherit; text-decoration: underline; font-weight: 700;">Quay về trang chủ</a></div>
+            </div>
+
+            <p class="note">* Đây là trang demo. Nếu bạn muốn tích hợp cổng thanh toán thật (VNPay/MoMo/Stripe), mình có thể giúp nối API.</p>
+          </form>
+        </div>
+
+        <!-- RIGHT: ORDER SUMMARY -->
+        <div class="checkout-right">
+          <h2 style="margin-top: 0; color: var(--primary-dark)">🧾 Tóm Tắt Đơn Hàng</h2>
+
+          <div class="summary-line">
+            <span class="count-summary" id="countSummary">Tổng tiền hàng (0 sản phẩm):</span>
+            <span class="summary-value" id="subtotal">0 VND</span>
+          </div>
+          <div class="summary-line" style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span>Phí vận chuyển:</span>
+            <span class="summary-value" id="shipping">0 VND</span>
+          </div>
+          <div class="summary-line total-line" style="display:flex; justify-content:space-between;">
+            <span>Tổng cộng:</span>
+            <span class="summary-value" id="total">0 VND</span>
+          </div>
+
+          <button class="btn-pay" id="payBtn" form="checkout-form" type="submit">XÁC NHẬN ĐẶT HÀNG</button>
+
+          <div class="order-items" id="orderItems"></div>
+
+          <p class="note" style="margin-top: 15px">
+            <a href="giohang.html" style="color: var(--primary); font-weight: 700">← Quay lại giỏ hàng</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2023 Cửa Hàng Mỹ Phẩm MyPhamDep. Tất cả quyền được bảo lưu.</p>
+        <p>Liên hệ: info@myphamdep.com | Hotline: 0123-456-789</p>
+        <div class="social-links"><a href="#">Facebook</a> | <a href="#">Instagram</a></div>
+      </div>
+    </footer>
+
+    <!-- CART SCRIPT (để cập nhật số lượng giỏ trên header) -->
+    <script src="cart.js"></script>
+    <!-- CHECKOUT SCRIPT -->
+    <script src="thanhtoan.js"></script>
+  </body>
+</html>

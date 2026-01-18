@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nước Hoa Chanel No.5 - Chi Tiết Sản Phẩm</title>
+    <link rel="stylesheet" href="index.css" />
+    <!-- Link đến file CSS riêng -->
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="container">
+      <div class="header-content">
+        <div class="logo">MyPhamDep</div>
+        <nav>
+          <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="sanpham.html">Sản Phẩm</a></li>
+            <li><a href="gioithieu.html">Giới Thiệu</a></li>
+          </ul>
+        </nav>
+        <div class="cart">🛒 Giỏ Hàng (0)</div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav style="margin: 20px 0; font-size: 14px">
+        <a href="#" style="color: #e91e63">Trang Chủ</a> >
+        <a href="#" style="color: #e91e63">Nước Hoa</a> > Chanel No.5
+      </nav>
+
+      <!-- Product Detail -->
+      <div class="product-detail">
+        <!-- Product Images -->
+        <div class="product-images">
+          <img
+            id="main-image"
+            class="main-image"
+            src="img/images.jpg"
+            alt="Nước Hoa Tươi Mát"
+          />
+
+      
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+          <h1 class="product-title">Nước Hoa Tươi Mát</h1>
+          <div class="product-price">400.000 VND</div>
+          <p>
+            Mùi hương cổ điển, sang trọng cho phái nữ, với hương hoa và vani
+            tinh tế.
+          </p>
+
+          <div class="variants">
+            <label>Dung Tích:</label>
+            <div class="variant-options">
+              <button
+                class="variant-btn selected"
+                onclick="selectVariant(this)"
+              >
+                50ml
+              </button>
+              <button class="variant-btn" onclick="selectVariant(this)">
+                100ml
+              </button>
+              <button class="variant-btn" onclick="selectVariant(this)">
+                200ml
+              </button>
+            </div>
+          </div>
+
+          <button class="add-to-cart" onclick="addToCart()">
+            Thêm vào Giỏ Hàng 
+          </button>
+
+          <div class="tabs">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="showTab(0)">Mô Tả</button>
+              <button class="tab-btn" onclick="showTab(1)">Đánh Giá</button>
+            </div>
+            <div class="tab-content active">
+              <p>
+                Chanel No.5 là biểu tượng của sự tinh tế và quyến rũ. Hương thơm
+                bao gồm hoa hồng, nhài và vani, phù hợp cho mọi dịp.
+              </p>
+              <ul>
+                <li>Thành phần: 100% tự nhiên.</li>
+                <li>Xuất xứ: Pháp.</li>
+                <li>Thời gian lưu hương: 8-10 giờ.</li>
+              </ul>
+            </div>
+            <div class="tab-content">
+              <p><strong>Đánh giá trung bình: 4.8/5 (120 đánh giá)</strong></p>
+              <p>"Tuyệt vời! Mùi hương rất bền và tinh tế." - Nguyễn A.</p>
+              <p>"Giá hợp lý, sẽ mua lại." - Trần B.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2023 Nước Hoa Shop. Tất cả quyền được bảo lưu.</p>
+        <p>Liên hệ: info@nuochoashop.com | Hotline: 0123-456-789</p>
+      </div>
+    </footer>
+
+    <script>
+      // Biến toàn cục cho giỏ hàng
+      let cartCount = 0;
+
+      // Hàm thêm vào giỏ
+      function addToCart() {
+        cartCount++;
+        document.getElementById(
+          "cart-display"
+        ).textContent = `🛒 Giỏ Hàng (${cartCount})`;
+        alert("Đã thêm sản phẩm vào giỏ hàng!"); // Thông báo tạm thời
+      }
+
+      // Các hàm khác (tabs, hình ảnh, biến thể)
+      function showTab(index) {
+        const tabs = document.querySelectorAll(".tab-content");
+        const buttons = document.querySelectorAll(".tab-btn");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        buttons.forEach((btn) => btn.classList.remove("active"));
+        tabs[index].classList.add("active");
+        buttons[index].classList.add("active");
+      }
+
+      function changeImage(thumbnail) {
+        const mainImage = document.getElementById("main-image");
+        mainImage.src = thumbnail.src;
+        document
+          .querySelectorAll(".thumbnail")
+          .forEach((t) => t.classList.remove("active"));
+        thumbnail.classList.add("active");
+      }
+
+      function selectVariant(button) {
+        document
+          .querySelectorAll(".variant-btn")
+          .forEach((btn) => btn.classList.remove("selected"));
+        button.classList.add("selected");
+      }
+    </script>
+  </body>
+</html>
